@@ -1,5 +1,7 @@
 # Multimodal Sensor Sync at 2 Hz
 
+> **Status: Work in progress.** This is an experimental implementation, not a finished or validated dataset release. The code and four synthetic tests are available, but final end-to-end verification evidence for the real acquisition and a shareable sample have not yet been published. The selection counts below are provisional log results.
+
 Camera, LiDAR, and millimeter-wave radar timestamp alignment for building a continuous 2 Hz dataset from asynchronous recordings.
 
 The pipeline uses LiDAR as the time reference. It estimates a fixed camera offset and a linear radar clock model, then creates a strict 500 ms target grid. Each slot gets at most one unused source file from each modality. A slot that fails the measured timing thresholds is recorded as missing instead of being filled with a distant frame.
@@ -77,7 +79,13 @@ The source audit can inspect an optional older manifest with `--old-dataset`. It
 
 In one 20-minute acquisition, the pipeline parsed 17,980 camera timestamps for 17,996 extracted images, 12,002 radar files, and 11,998 LiDAR files. Its selection log reported 2,389 theoretical slots, 2,385 selected triplets, and 4 missing slots. This is a log excerpt, not an independently published dataset or final `verify` report; run `--phase verify` on your own materialized output. The counts are not a fixed output size or benchmark.
 
+## Remaining work
+
+- Publish a redacted `verify` report, continuity summary, and QA plots from a complete real-data run.
+- Reconcile the selection log with the older 2,392-triplet reference dataset and document any grid or time-range differences.
+- Add end-to-end tests for missing slots, sequence boundaries, source-file uniqueness, materialization, and verification.
+- Provide a small, authorized, privacy-reviewed sample and a complete Windows CMD walkthrough. Raw recordings are not part of this repository.
+
 ## Data handling
 
 This repository contains code and documentation only. Video, JPG, PCD, radar JSON, manifests with local source paths, and materialized datasets are intentionally excluded. Review the rights and privacy of any acquisition before sharing its data separately.
-
