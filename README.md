@@ -42,6 +42,12 @@ For the remaining phases, use the same path arguments and change `--phase` to `c
 
 On Windows CMD, use one line per phase and double-quote paths containing spaces. Run `python sync_camera_radar_lidar_2hz.py --help` for all options.
 
+Run the synthetic checks without any sensor files:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Output
 
 ```text
@@ -69,7 +75,7 @@ The source audit can inspect an optional older manifest with `--old-dataset`. It
 
 ## Example run
 
-In one 20-minute acquisition, the pipeline parsed 17,980 camera timestamps for 17,996 extracted images, 12,002 radar files, and 11,998 LiDAR files. The reported grid had 2,389 theoretical slots, 2,385 selected triplets, and 4 missing slots. These counts describe that acquisition, not a fixed output size or a benchmark.
+In one 20-minute acquisition, the pipeline parsed 17,980 camera timestamps for 17,996 extracted images, 12,002 radar files, and 11,998 LiDAR files. Its selection log reported 2,389 theoretical slots, 2,385 selected triplets, and 4 missing slots. This is a log excerpt, not an independently published dataset or final `verify` report; run `--phase verify` on your own materialized output. The counts are not a fixed output size or benchmark.
 
 ## Data handling
 
